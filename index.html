@@ -424,6 +424,184 @@
       cursor: pointer;
     }
 
+    .cta-actions {
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    .btn-tour-secondary {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 22px;
+      background: var(--paper-glass);
+      border: 1px solid var(--hairline);
+      border-radius: 2px;
+      color: var(--ink-soft);
+      font-family: var(--serif);
+      font-size: 15px;
+      letter-spacing: 0.22em;
+      cursor: pointer;
+      white-space: nowrap;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 4px 18px rgba(38, 33, 25, 0.06);
+      transition: background 0.28s ease, border-color 0.28s ease, color 0.28s ease, transform 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .btn-tour-mark {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      border: 1px solid var(--seal);
+      background: transparent;
+      opacity: 0.78;
+      flex-shrink: 0;
+      transition: background 0.25s ease, opacity 0.25s ease;
+    }
+
+    .btn-tour-secondary:hover {
+      background: var(--paper-strong);
+      border-color: var(--hairline-strong);
+      color: var(--ink);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(38, 33, 25, 0.10);
+    }
+
+    .btn-tour-secondary:hover .btn-tour-mark {
+      background: var(--seal);
+      opacity: 0.9;
+    }
+
+    .btn-tour-secondary:active {
+      transform: translateY(0);
+    }
+
+    .ctrl-tour-icon {
+      display: inline-block;
+      width: 0;
+      height: 0;
+      border-top: 3.5px solid transparent;
+      border-bottom: 3.5px solid transparent;
+      border-left: 6px solid var(--ink-soft);
+      margin-left: 1px;
+      flex-shrink: 0;
+      transition: border-left-color 0.2s ease;
+    }
+
+    .ctrl-btn:hover .ctrl-tour-icon,
+    .ctrl-btn.is-active .ctrl-tour-icon {
+      border-left-color: var(--seal);
+    }
+
+    #ui-root[data-mode="world"][data-tour="active"] .world-dock {
+      opacity: 0;
+      transform: translateX(-50%) translateY(14px);
+      pointer-events: none;
+    }
+
+    /* Editorial Tour Overlay — restrained caption bottom-left, subtle exit bottom-right */
+    .tour-overlay {
+      position: absolute;
+      left: 34px;
+      right: 34px;
+      bottom: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #ui-root[data-mode="world"][data-tour="active"] .tour-overlay {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tour-caption-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      padding: 16px 38px 14px 18px;
+      margin: -16px 0 -14px -18px;
+      background: radial-gradient(
+        ellipse at 42% 52%,
+        rgba(244, 238, 224, 0.72) 0%,
+        rgba(244, 238, 224, 0.34) 38%,
+        rgba(244, 238, 224, 0) 68%
+      );
+      pointer-events: none;
+    }
+
+    .tour-caption-rule {
+      width: 22px;
+      height: 1px;
+      background: var(--seal);
+      opacity: 0.68;
+      flex-shrink: 0;
+    }
+
+    .tour-caption {
+      font-family: var(--serif);
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.24em;
+      color: var(--ink);
+      text-shadow: 0 1px 14px rgba(244, 238, 224, 0.95), 0 0 6px rgba(244, 238, 224, 0.82);
+    }
+
+    .tour-caption.is-changing {
+      animation: tourCaptionReveal 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes tourCaptionReveal {
+      from {
+        opacity: 0.18;
+        transform: translateY(3px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .btn-exit-tour {
+      display: inline-flex;
+      align-items: center;
+      height: 32px;
+      padding: 0 15px;
+      background: var(--paper-glass);
+      border: 1px solid var(--hairline);
+      border-radius: 2px;
+      color: var(--ink-soft);
+      font-family: var(--serif);
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      cursor: pointer;
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: 0 4px 18px rgba(42, 36, 26, 0.08);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    #ui-root[data-mode="world"][data-tour="active"] .btn-exit-tour {
+      pointer-events: auto;
+    }
+
+    .btn-exit-tour:hover {
+      background: var(--paper-strong);
+      border-color: var(--hairline-strong);
+      color: var(--ink);
+    }
+
     @media (max-width: 720px) {
       .masthead {
         padding: 14px 18px;
@@ -457,27 +635,42 @@
         font-size: 15px;
       }
 
+      .cta-actions {
+        gap: 8px;
+      }
+
+      .btn-tour-secondary {
+        padding: 12px 16px;
+        font-size: 14px;
+        letter-spacing: 0.16em;
+      }
+
       .world-dock {
         bottom: 16px;
-        width: calc(100% - 24px);
+        width: calc(100% - 20px);
       }
 
       .control-bar {
         width: 100%;
         justify-content: center;
+        flex-wrap: wrap;
         padding: 5px 6px;
         gap: 2px;
       }
 
       .ctrl-btn {
-        padding: 0 9px;
+        padding: 0 8px;
         font-size: 12px;
-        letter-spacing: 0.08em;
+        letter-spacing: 0.06em;
+      }
+
+      .ctrl-divider {
+        margin: 0 2px;
       }
 
       .fog-control {
         padding: 0 6px;
-        gap: 7px;
+        gap: 6px;
       }
 
       .fog-label {
@@ -485,7 +678,35 @@
       }
 
       .fog-slider {
-        width: 68px;
+        width: 58px;
+      }
+
+      .tour-overlay {
+        left: 18px;
+        right: 18px;
+        bottom: 20px;
+      }
+
+      .tour-caption {
+        font-size: 12px;
+        letter-spacing: 0.18em;
+      }
+
+      .tour-caption-rule {
+        width: 16px;
+      }
+
+      .btn-exit-tour {
+        height: 30px;
+        padding: 0 12px;
+        font-size: 12px;
+        letter-spacing: 0.14em;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .ctrl-divider-fog {
+        display: none;
       }
     }
   </style>
@@ -518,10 +739,16 @@
       </div>
 
       <div class="cta-wrap">
-        <button id="btn-enter" class="btn-enter" type="button">
-          <span>进入画中</span>
-          <span class="btn-enter-arrow" aria-hidden="true">→</span>
-        </button>
+        <div class="cta-actions">
+          <button id="btn-scroll-tour" class="btn-tour-secondary" type="button">
+            <span class="btn-tour-mark" aria-hidden="true"></span>
+            <span>自动浏览</span>
+          </button>
+          <button id="btn-enter" class="btn-enter" type="button">
+            <span>进入画中</span>
+            <span class="btn-enter-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
         <span class="cta-hint">或轻点画卷任意处</span>
       </div>
     </section>
@@ -539,11 +766,26 @@
           <span>自动环绕</span>
         </button>
         <span class="ctrl-divider" aria-hidden="true"></span>
+        <button id="btn-tour" class="ctrl-btn" type="button" aria-pressed="false">
+          <span class="ctrl-tour-icon" aria-hidden="true"></span>
+          <span>浏览视角</span>
+        </button>
+        <span class="ctrl-divider ctrl-divider-fog" aria-hidden="true"></span>
         <label class="fog-control" for="slider-fog">
           <span class="fog-label">雾浓淡</span>
           <input id="slider-fog" class="fog-slider" type="range" min="0.25" max="1.85" step="0.05" value="1.0" aria-label="雾浓淡" />
         </label>
       </div>
+    </div>
+
+    <div class="tour-overlay" aria-label="浏览视角状态" aria-live="polite">
+      <div class="tour-caption-wrap">
+        <span class="tour-caption-rule" aria-hidden="true"></span>
+        <span id="tour-caption" class="tour-caption">其一 · 全景</span>
+      </div>
+      <button id="btn-exit-tour" class="btn-exit-tour" type="button">
+        <span>退出浏览</span>
+      </button>
     </div>
   </div>
 
@@ -3277,6 +3519,31 @@
   const diveEndPos = new THREE.Vector3();
   const diveEndLook = new THREE.Vector3();
 
+  // --- Auto Camera Tour State & 7-Segment Choreography (浏览视角) ---
+  const TOUR_SEGMENTS = [
+    { start: 0.0,  end: 6.5,  caption: '其一 · 全景' },
+    { start: 6.5,  end: 14.5, caption: '其二 · 瀑布' },
+    { start: 14.5, end: 23.0, caption: '其三 · 沿江' },
+    { start: 23.0, end: 31.0, caption: '其四 · 行旅与桥' },
+    { start: 31.0, end: 38.5, caption: '其五 · 主峰仰视' },
+    { start: 38.5, end: 45.5, caption: '其六 · 高空俯瞰' },
+    { start: 45.5, end: 51.0, caption: '其七 · 归位' },
+  ];
+  const TOUR_TOTAL_DURATION = 51.0;
+
+  let pendingAutoTour = false;
+  let tourActive = false;
+  let tourElapsed = 0.0;
+  let tourCurrentSegment = -1;
+  let tourSavedAutoOrbit = true;
+  let tourPosCurve = null;
+  let tourLookCurve = null;
+  let tourTimes = [];
+  let tourTimeSlopes = [];
+  const tourCurrentLook = INITIAL_TARGET.clone();
+  const tmpTourPos = new THREE.Vector3();
+  const tmpTourOffset = new THREE.Vector3();
+
   function computeOrbitCamPos(t     , yw        , pt        , dist        , out     )      {
     const cosP = Math.cos(pt);
     const cx = t.x + Math.sin(yw) * cosP * dist;
@@ -3285,13 +3552,130 @@
     return out.set(cx, cy, cz);
   }
 
+  function buildTourSpline(startPos, startLook) {
+    const endPos = computeOrbitCamPos(INITIAL_TARGET, INITIAL_YAW, INITIAL_PITCH, INITIAL_DIST, new THREE.Vector3());
+    const safeStart = startPos.clone();
+    if (safeStart.distanceTo(new THREE.Vector3(-12.0, 42.5, 92.0)) < 0.05) {
+      safeStart.x += 0.06;
+    }
+
+    const knots = [
+      { t: 0.0, pos: safeStart, look: startLook.clone() },
+    ];
+    if (safeStart.z < 10.0) {
+      knots.push({
+        t: 1.5,
+        pos: new THREE.Vector3((safeStart.x - 12.0) * 0.5, Math.max(safeStart.y + 18.0, 56.0), Math.max(safeStart.z + 26.0, 26.0)),
+        look: new THREE.Vector3(0.0, 20.0, -10.0),
+      });
+    }
+
+    const curated = [
+      // 1. 全景定场 (0.0 – 6.5s)
+      { t:  3.0, pos: [-14.0, 41.0, 99.0], look: [ 1.5, 24.5, -10.0] },
+      { t:  6.5, pos: [  8.0, 39.0, 92.0], look: [ 3.5, 23.0, -12.0] },
+      // 2. 瀑布近景 (6.5 – 14.5s)
+      { t:  8.9, pos: [  6.5, 23.0, 48.0], look: [11.0, 14.0, -14.0] },
+      { t: 11.4, pos: [  0.5, 11.2, 16.5], look: [12.0,  6.2, -14.2] },
+      { t: 14.5, pos: [  9.5, 12.0, 11.2], look: [12.1,  8.8, -15.5] },
+      // 3. 沿江推进 (14.5 – 23.0s)
+      { t: 16.8, pos: [  7.5, 10.6,  5.5], look: [27.0,  9.2,  12.0] },
+      { t: 19.0, pos: [  4.6,  9.6,  8.8], look: [ 0.5,  4.6,  30.0] },
+      { t: 21.1, pos: [  1.4,  8.8, 17.5], look: [-1.5,  4.4,  38.5] },
+      { t: 23.0, pos: [ -3.0,  8.6, 27.5], look: [ 3.5,  4.4,  42.0] },
+      // 4. 行旅与桥 (23.0 – 31.0s)
+      { t: 25.2, pos: [ -9.8,  8.2, 41.8], look: [10.5,  4.0,  34.0] },
+      { t: 27.3, pos: [ -8.4,  8.4, 42.8], look: [ 9.0,  4.8,  24.5] },
+      { t: 31.0, pos: [ -2.4,  9.2, 38.2], look: [13.8,  7.2,  20.5] },
+      // 5. 主峰仰视 (31.0 – 38.5s)
+      { t: 33.0, pos: [ -0.6,  6.8, 27.5], look: [ 4.5, 18.0,  -8.0] },
+      { t: 34.9, pos: [  1.2,  4.8, 17.0], look: [-2.5, 31.5, -34.0] },
+      { t: 38.5, pos: [  4.2,  5.8, 10.5], look: [-3.2, 36.5, -35.0] },
+      // 6. 高空俯瞰 (38.5 – 45.5s)
+      { t: 40.6, pos: [-12.0, 36.0, 34.0], look: [-1.0, 18.0,  -6.0] },
+      { t: 42.5, pos: [-22.0, 67.0, 62.0], look: [ 1.5,  7.5,   4.0] },
+      { t: 45.5, pos: [ 14.0, 65.0, 66.0], look: [ 2.0, 10.0,   0.0] },
+      // 7. 归位 (45.5 – 51.0s)
+      { t: 48.2, pos: [ 13.5, 48.0, 84.5], look: [ 1.8, 15.0,  -6.0] },
+      { t: TOUR_TOTAL_DURATION, pos: [endPos.x, endPos.y, endPos.z], look: [INITIAL_TARGET.x, INITIAL_TARGET.y, INITIAL_TARGET.z] },
+    ];
+
+    for (const k of curated) {
+      knots.push({
+        t: k.t,
+        pos: new THREE.Vector3(k.pos[0], k.pos[1], k.pos[2]),
+        look: new THREE.Vector3(k.look[0], k.look[1], k.look[2]),
+      });
+    }
+
+    const posVecs = knots.map((k) => k.pos);
+    const lookVecs = knots.map((k) => k.look);
+    tourPosCurve = new THREE.CatmullRomCurve3(posVecs, false, 'centripetal', 0.5);
+    tourLookCurve = new THREE.CatmullRomCurve3(lookVecs, false, 'centripetal', 0.5);
+
+    tourTimes = knots.map((k) => k.t);
+    const segCount = tourTimes.length - 1;
+    const secants = [];
+    for (let i = 0; i < segCount; i++) {
+      secants.push(1.0 / Math.max(0.05, tourTimes[i + 1] - tourTimes[i]));
+    }
+    tourTimeSlopes = new Array(tourTimes.length).fill(0);
+    for (let i = 1; i < segCount; i++) {
+      tourTimeSlopes[i] = 2.0 / (1.0 / secants[i - 1] + 1.0 / secants[i]);
+    }
+  }
+
+  function evalTourTimeToU(elapsed) {
+    const n = tourTimes.length - 1;
+    if (n <= 0 || elapsed <= tourTimes[0]) return 0.0;
+    if (elapsed >= tourTimes[n]) return 1.0;
+    let i = 0;
+    while (i < n - 1 && elapsed > tourTimes[i + 1]) i++;
+    const h = tourTimes[i + 1] - tourTimes[i];
+    const s = (elapsed - tourTimes[i]) / h;
+    const s2 = s * s;
+    const s3 = s2 * s;
+    const idx =
+      (2 * s3 - 3 * s2 + 1) * i +
+      (s3 - 2 * s2 + s) * h * tourTimeSlopes[i] +
+      (-2 * s3 + 3 * s2) * (i + 1) +
+      (s3 - s2) * h * tourTimeSlopes[i + 1];
+    return clamp(idx / n, 0.0, 1.0);
+  }
+
+  function getTourSegmentIndex(elapsed) {
+    for (let i = 0; i < TOUR_SEGMENTS.length; i++) {
+      if (elapsed < TOUR_SEGMENTS[i].end) return i;
+    }
+    return TOUR_SEGMENTS.length - 1;
+  }
+
+  function clearKeysPressed() {
+    for (const k in keysPressed) {
+      keysPressed[k] = false;
+    }
+  }
+
   const keysPressed                          = {};
   window.addEventListener('keydown', (e               ) => {
+    if (appMode === 'WORLD' && tourActive) {
+      if (
+        e.code === 'Escape' ||
+        e.code === 'KeyW' || e.code === 'KeyA' || e.code === 'KeyS' || e.code === 'KeyD' ||
+        e.code === 'ArrowUp' || e.code === 'ArrowDown' || e.code === 'ArrowLeft' || e.code === 'ArrowRight'
+      ) {
+        e.preventDefault();
+        keysPressed[e.code] = false;
+        stopTour('interrupt');
+        return;
+      }
+    }
     keysPressed[e.code] = true;
     if (appMode === 'SCROLL' && (e.code === 'Enter' || e.code === 'Space')) {
       e.preventDefault();
+      pendingAutoTour = false;
       enterPainting();
-    } else if (appMode === 'WORLD' && e.code === 'Escape') {
+    } else if (appMode === 'WORLD' && e.code === 'Escape' && !e.repeat) {
       returnToScroll();
     }
   });
@@ -3311,6 +3695,10 @@
   const domCanvas = renderer.domElement;
 
   domCanvas.addEventListener('pointerdown', (e              ) => {
+    if (appMode === 'WORLD' && tourActive) {
+      stopTour('interrupt');
+      return;
+    }
     activeTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (activeTouches.size === 1) {
       isDragging = true;
@@ -3330,7 +3718,7 @@
     if (!activeTouches.has(e.pointerId)) return;
     activeTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
 
-    if (appMode !== 'WORLD') return;
+    if (appMode !== 'WORLD' || tourActive) return;
 
     if (activeTouches.size === 2) {
       const pts = Array.from(activeTouches.values());
@@ -3351,7 +3739,9 @@
       lastPointerY = e.clientY;
 
       desiredYaw -= dx * 0.0046;
-      desiredPitch = clamp(desiredPitch + dy * 0.0038, 0.04, 1.02);
+      const minPitch = Math.min(0.04, desiredPitch);
+      const maxPitch = Math.max(1.02, desiredPitch);
+      desiredPitch = clamp(desiredPitch + dy * 0.0038, minPitch, maxPitch);
     }
   });
 
@@ -3366,6 +3756,7 @@
       if (appMode === 'SCROLL' && wasSingle && dragDistanceMoved < 10) {
         const distFromDown = Math.hypot(e.clientX - pointerDownX, e.clientY - pointerDownY);
         if (distFromDown < 10) {
+          pendingAutoTour = false;
           enterPainting();
         }
       }
@@ -3380,6 +3771,10 @@
     (e            ) => {
       if (appMode !== 'WORLD') return;
       e.preventDefault();
+      if (tourActive) {
+        stopTour('interrupt');
+        return;
+      }
       desiredDist = clamp(desiredDist + e.deltaY * 0.048, 16.0, 136.0);
     },
     { passive: false }
@@ -3391,8 +3786,12 @@
 
   const uiRoot = document.getElementById('ui-root')               ;
   const enterBtn = document.getElementById('btn-enter')                     ;
+  const scrollTourBtn = document.getElementById('btn-scroll-tour')          ;
   const backBtn = document.getElementById('btn-back')                     ;
   const orbitBtn = document.getElementById('btn-orbit')                     ;
+  const tourBtn = document.getElementById('btn-tour')                       ;
+  const exitTourBtn = document.getElementById('btn-exit-tour')              ;
+  const tourCaptionEl = document.getElementById('tour-caption')             ;
   const fogSlider = document.getElementById('slider-fog')                    ;
   const statusTag = document.getElementById('status-tag')               ;
   const navHint = document.getElementById('nav-hint')               ;
@@ -3404,7 +3803,7 @@
     } else if (appMode === 'DIVE') {
       statusTag.textContent = '穿入画中';
     } else if (appMode === 'WORLD') {
-      statusTag.textContent = '画中 · 漫游';
+      statusTag.textContent = tourActive ? '画中 · 浏览' : '画中 · 漫游';
     } else {
       statusTag.textContent = '复归画卷';
     }
@@ -3413,6 +3812,138 @@
   function syncOrbitUI()       {
     orbitBtn.classList.toggle('is-active', autoOrbit);
     orbitBtn.setAttribute('aria-pressed', autoOrbit ? 'true' : 'false');
+  }
+
+  function syncTourUI() {
+    if (tourActive) {
+      uiRoot.setAttribute('data-tour', 'active');
+    } else {
+      uiRoot.removeAttribute('data-tour');
+    }
+    tourBtn.classList.toggle('is-active', tourActive);
+    tourBtn.setAttribute('aria-pressed', tourActive ? 'true' : 'false');
+    syncModeUI();
+  }
+
+  function setTourCaption(segIdx) {
+    if (segIdx === tourCurrentSegment) return;
+    tourCurrentSegment = segIdx;
+    const seg = TOUR_SEGMENTS[segIdx];
+    if (!seg) return;
+    tourCaptionEl.textContent = seg.caption;
+    tourCaptionEl.classList.remove('is-changing');
+    void tourCaptionEl.offsetWidth;
+    tourCaptionEl.classList.add('is-changing');
+  }
+
+  function evaluateTourFrame(elapsed) {
+    if (!tourPosCurve || !tourLookCurve) return;
+    const u = evalTourTimeToU(elapsed);
+    tourPosCurve.getPoint(u, tmpTourPos);
+    tourLookCurve.getPoint(u, tourCurrentLook);
+
+    const camGround = Math.max(WATER_LEVEL, getTerrainHeight(tmpTourPos.x, tmpTourPos.z));
+    if (tmpTourPos.y < camGround + 3.0) {
+      tmpTourPos.y = camGround + 3.0;
+    }
+
+    camera.position.copy(tmpTourPos);
+    if (Math.abs(camera.fov - 48.0) > 0.05) {
+      camera.fov = 48.0;
+      camera.updateProjectionMatrix();
+    }
+    camera.lookAt(tourCurrentLook);
+    setTourCaption(getTourSegmentIndex(elapsed));
+  }
+
+  function startTour() {
+    if (appMode !== 'WORLD' || tourActive) return;
+    clearKeysPressed();
+    isDragging = false;
+    activeTouches.clear();
+    lastPinchDist = 0;
+
+    tourSavedAutoOrbit = autoOrbit;
+    buildTourSpline(camera.position, roamTarget);
+    tourElapsed = 0.0;
+    tourCurrentSegment = -1;
+    tourActive = true;
+
+    evaluateTourFrame(0.0);
+    syncTourUI();
+  }
+
+  function stopTour(reason) {
+    if (!tourActive) return;
+    tourActive = false;
+    tourCurrentSegment = -1;
+    clearKeysPressed();
+    isDragging = false;
+    activeTouches.clear();
+    lastPinchDist = 0;
+
+    if (reason === 'complete') {
+      roamTarget.copy(INITIAL_TARGET);
+      desiredTarget.copy(INITIAL_TARGET);
+      yaw = INITIAL_YAW;
+      desiredYaw = INITIAL_YAW;
+      pitch = INITIAL_PITCH;
+      desiredPitch = INITIAL_PITCH;
+      orbitDist = INITIAL_DIST;
+      desiredDist = INITIAL_DIST;
+      computeOrbitCamPos(roamTarget, yaw, pitch, orbitDist, camera.position);
+      camera.lookAt(roamTarget);
+    } else if (reason === 'interrupt') {
+      tmpTourOffset.subVectors(camera.position, tourCurrentLook);
+      let dist = tmpTourOffset.length();
+      if (dist < 16.0 || dist > 136.0) {
+        const clampedDist = clamp(dist, 16.0, 136.0);
+        if (dist > 0.001) {
+          tmpTourOffset.multiplyScalar(clampedDist / dist);
+        } else {
+          tmpTourOffset.set(0, 5, 30);
+        }
+        tourCurrentLook.copy(camera.position).sub(tmpTourOffset);
+        dist = clampedDist;
+      }
+      const sinP = clamp(tmpTourOffset.y / dist, -0.92, 0.92);
+      const curPitch = Math.asin(sinP);
+      const curYaw = Math.atan2(tmpTourOffset.x, tmpTourOffset.z);
+
+      roamTarget.copy(tourCurrentLook);
+      desiredTarget.copy(tourCurrentLook);
+      yaw = curYaw;
+      desiredYaw = curYaw;
+      pitch = curPitch;
+      desiredPitch = curPitch;
+      orbitDist = dist;
+      desiredDist = dist;
+      computeOrbitCamPos(roamTarget, yaw, pitch, orbitDist, camera.position);
+      camera.lookAt(roamTarget);
+    } else {
+      roamTarget.copy(tourCurrentLook);
+      desiredTarget.copy(tourCurrentLook);
+    }
+
+    autoOrbit = tourSavedAutoOrbit;
+    syncOrbitUI();
+    syncTourUI();
+  }
+
+  function enterPaintingWithTour() {
+    if (appMode !== 'SCROLL') return;
+    pendingAutoTour = true;
+    enterPainting();
+  }
+
+  function seekTour(seconds) {
+    if (!tourActive) return;
+    tourElapsed = clamp(seconds, 0.0, TOUR_TOTAL_DURATION);
+    if (tourElapsed >= TOUR_TOTAL_DURATION) {
+      stopTour('complete');
+    } else {
+      evaluateTourFrame(tourElapsed);
+    }
   }
 
   function enterPainting()       {
@@ -3443,6 +3974,10 @@
 
   function returnToScroll()       {
     if (appMode !== 'WORLD') return;
+    pendingAutoTour = false;
+    if (tourActive) {
+      stopTour('abort');
+    }
     appMode = 'RETURN';
     transitionProgress = 0.0;
 
@@ -3460,7 +3995,13 @@
 
   enterBtn.addEventListener('click', (e            ) => {
     e.stopPropagation();
+    pendingAutoTour = false;
     enterPainting();
+  });
+
+  scrollTourBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    enterPaintingWithTour();
   });
 
   backBtn.addEventListener('click', (e            ) => {
@@ -3472,6 +4013,23 @@
     e.stopPropagation();
     autoOrbit = !autoOrbit;
     syncOrbitUI();
+  });
+
+  tourBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (appMode !== 'WORLD') return;
+    if (tourActive) {
+      stopTour('interrupt');
+    } else {
+      startTour();
+    }
+  });
+
+  exitTourBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (tourActive) {
+      stopTour('interrupt');
+    }
   });
 
   fogSlider.addEventListener('input', () => {
@@ -3486,6 +4044,7 @@
 
   syncModeUI();
   syncOrbitUI();
+  syncTourUI();
 
   // =========================================================================
   // 18. UPDATE PROPS ELEVATION & MAIN ANIMATION LOOP
@@ -3510,7 +4069,16 @@
     isAutoOrbit: () => autoOrbit,
     getCameraPos: () => ({ x: camera.position.x, y: camera.position.y, z: camera.position.z }),
     enterPainting,
+    enterPaintingWithTour,
     returnToScroll,
+    isTourActive: () => tourActive,
+    getTourElapsed: () => tourElapsed,
+    getTourDuration: () => TOUR_TOTAL_DURATION,
+    getTourSegment: () => tourCurrentSegment,
+    getTourCaption: () => (tourActive && TOUR_SEGMENTS[tourCurrentSegment] ? TOUR_SEGMENTS[tourCurrentSegment].caption : ''),
+    startTour,
+    stopTour,
+    seekTour,
   };
 
   window.addEventListener('resize', () => {
@@ -3607,59 +4175,73 @@
         scrollMesh.visible = false;
         elev = 1.0;
         syncModeUI();
+        if (pendingAutoTour) {
+          pendingAutoTour = false;
+          startTour();
+        }
       }
     } else if (appMode === 'WORLD') {
       elev = 1.0;
       scrollMesh.visible = false;
       worldGroup.visible = true;
 
-      if (autoOrbit && !isDragging && activeTouches.size === 0) {
-        desiredYaw += dt * 0.055;
+      if (tourActive) {
+        tourElapsed += dt;
+        if (tourElapsed >= TOUR_TOTAL_DURATION) {
+          tourElapsed = TOUR_TOTAL_DURATION;
+          stopTour('complete');
+        } else {
+          evaluateTourFrame(tourElapsed);
+        }
+      } else {
+        if (autoOrbit && !isDragging && activeTouches.size === 0) {
+          desiredYaw += dt * 0.055;
+        }
+
+        let moveForward = 0;
+        let moveRight = 0;
+        if (keysPressed['KeyW'] || keysPressed['ArrowUp']) moveForward += 1;
+        if (keysPressed['KeyS'] || keysPressed['ArrowDown']) moveForward -= 1;
+        if (keysPressed['KeyD'] || keysPressed['ArrowRight']) moveRight += 1;
+        if (keysPressed['KeyA'] || keysPressed['ArrowLeft']) moveRight -= 1;
+
+        if (moveForward !== 0 || moveRight !== 0) {
+          const speed = (keysPressed['ShiftLeft'] || keysPressed['ShiftRight'] ? 28.0 : 17.5) * dt;
+          const len = Math.hypot(moveForward, moveRight);
+          moveForward /= len;
+          moveRight /= len;
+
+          tmpForward.set(-Math.sin(yaw), 0, -Math.cos(yaw));
+          tmpRight.set(Math.cos(yaw), 0, -Math.sin(yaw));
+
+          desiredTarget.addScaledVector(tmpForward, moveForward * speed);
+          desiredTarget.addScaledVector(tmpRight, moveRight * speed);
+          desiredTarget.x = clamp(desiredTarget.x, -64.0, 64.0);
+          desiredTarget.z = clamp(desiredTarget.z, -46.0, 56.0);
+
+          const groundAtTarget = Math.max(WATER_LEVEL, getTerrainHeight(desiredTarget.x, desiredTarget.z));
+          desiredTarget.y = clamp(groundAtTarget + 7.0, 7.5, 34.0);
+        }
+
+        const damp = 1.0 - Math.exp(-6.2 * dt);
+        yaw = lerp(yaw, desiredYaw, damp);
+        pitch = lerp(pitch, desiredPitch, damp);
+        orbitDist = lerp(orbitDist, desiredDist, damp);
+        roamTarget.lerp(desiredTarget, damp);
+
+        computeOrbitCamPos(roamTarget, yaw, pitch, orbitDist, camera.position);
+
+        const camGround = Math.max(WATER_LEVEL, getTerrainHeight(camera.position.x, camera.position.z));
+        if (camera.position.y < camGround + 2.8) {
+          camera.position.y = camGround + 2.8;
+        }
+
+        if (Math.abs(camera.fov - 48.0) > 0.05) {
+          camera.fov = lerp(camera.fov, 48.0, damp);
+          camera.updateProjectionMatrix();
+        }
+        camera.lookAt(roamTarget);
       }
-
-      let moveForward = 0;
-      let moveRight = 0;
-      if (keysPressed['KeyW'] || keysPressed['ArrowUp']) moveForward += 1;
-      if (keysPressed['KeyS'] || keysPressed['ArrowDown']) moveForward -= 1;
-      if (keysPressed['KeyD'] || keysPressed['ArrowRight']) moveRight += 1;
-      if (keysPressed['KeyA'] || keysPressed['ArrowLeft']) moveRight -= 1;
-
-      if (moveForward !== 0 || moveRight !== 0) {
-        const speed = (keysPressed['ShiftLeft'] || keysPressed['ShiftRight'] ? 28.0 : 17.5) * dt;
-        const len = Math.hypot(moveForward, moveRight);
-        moveForward /= len;
-        moveRight /= len;
-
-        tmpForward.set(-Math.sin(yaw), 0, -Math.cos(yaw));
-        tmpRight.set(Math.cos(yaw), 0, -Math.sin(yaw));
-
-        desiredTarget.addScaledVector(tmpForward, moveForward * speed);
-        desiredTarget.addScaledVector(tmpRight, moveRight * speed);
-        desiredTarget.x = clamp(desiredTarget.x, -64.0, 64.0);
-        desiredTarget.z = clamp(desiredTarget.z, -46.0, 56.0);
-
-        const groundAtTarget = Math.max(WATER_LEVEL, getTerrainHeight(desiredTarget.x, desiredTarget.z));
-        desiredTarget.y = clamp(groundAtTarget + 7.0, 7.5, 34.0);
-      }
-
-      const damp = 1.0 - Math.exp(-6.2 * dt);
-      yaw = lerp(yaw, desiredYaw, damp);
-      pitch = lerp(pitch, desiredPitch, damp);
-      orbitDist = lerp(orbitDist, desiredDist, damp);
-      roamTarget.lerp(desiredTarget, damp);
-
-      computeOrbitCamPos(roamTarget, yaw, pitch, orbitDist, camera.position);
-
-      const camGround = Math.max(WATER_LEVEL, getTerrainHeight(camera.position.x, camera.position.z));
-      if (camera.position.y < camGround + 2.8) {
-        camera.position.y = camGround + 2.8;
-      }
-
-      if (Math.abs(camera.fov - 48.0) > 0.05) {
-        camera.fov = lerp(camera.fov, 48.0, damp);
-        camera.updateProjectionMatrix();
-      }
-      camera.lookAt(roamTarget);
     } else if (appMode === 'RETURN') {
       transitionProgress = Math.min(1.0, transitionProgress + dt / RETURN_DURATION);
       const t = transitionProgress;
